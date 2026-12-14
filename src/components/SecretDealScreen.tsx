@@ -153,7 +153,7 @@ export const SecretDealScreen: React.FC<SecretDealScreenProps> = ({
               )}
 
               {/* Player Stands */}
-              {currentPlayer.stands.map((stand) => (
+              {currentPlayer.stands.map((stand, standIdx) => (
                 <div
                   key={stand.id}
                   className="p-3.5 rounded-2xl bg-slate-900 dark:bg-[#0E1525] text-white border border-slate-700/90 space-y-2.5 shadow-lg"
@@ -199,7 +199,7 @@ export const SecretDealScreen: React.FC<SecretDealScreenProps> = ({
                       return (
                         <div
                           key={wire.id}
-                          className={`h-14 rounded-xl border flex flex-col items-center justify-between py-1 px-0.5 font-mono shadow-sm ${style}`}
+                          className={`h-14 ${standIdx === 0 && wIdx === 0 ? 'w-[45px]' : ''} rounded-xl border flex flex-col items-center justify-between py-1 px-0.5 font-mono shadow-sm ${style}`}
                         >
                           <span className="text-[9px] opacity-75">
                             {wire.isOutOfOrder ? 'X' : `${wIdx + 1}`}

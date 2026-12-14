@@ -33,6 +33,14 @@ const dict = {
     save: 'Сохранить',
     offlineBanner: 'Автономный режим · Все данные сохранены локально',
 
+    // Home Screen
+    homeSubtitle: 'Тайная раздача проводов, трекер бомбы и детонатора',
+    homeMetaMissions: '71 миссия',
+    homeMetaPlayers: '2–5 сапёров',
+    homeStartBtn: 'Начать игру',
+    homeContinueBtn: 'Продолжить',
+    homeNoSaveNote: 'Нет активной партии',
+
     // Mission Select
     resumeGame: 'Продолжить миссию',
     resumeContinue: 'Открыть',
@@ -188,6 +196,14 @@ const dict = {
     reset: 'Reset',
     save: 'Save',
     offlineBanner: 'Offline Mode · All data saved locally',
+
+    // Home Screen
+    homeSubtitle: 'Secret wire dealing, bomb grid, and detonator tracker',
+    homeMetaMissions: '71 missions',
+    homeMetaPlayers: '2–5 sappers',
+    homeStartBtn: 'Start Game',
+    homeContinueBtn: 'Continue',
+    homeNoSaveNote: 'No active match',
 
     // Mission Select
     resumeGame: 'Resume Mission',

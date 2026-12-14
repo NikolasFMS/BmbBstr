@@ -26,7 +26,7 @@ export const ExitConfirmModal: React.FC<ExitConfirmModalProps> = ({
   missionId,
 }) => {
   const isInGame = currentScreen === 'main-game' || currentScreen === 'secret-deal';
-  const isHome = currentScreen === 'select-mission';
+  const isHome = currentScreen === 'home';
 
   const handleCancel = () => {
     hapticTap();
@@ -93,8 +93,8 @@ export const ExitConfirmModal: React.FC<ExitConfirmModalProps> = ({
             <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-5">
               {isHome
                 ? language === 'ru'
-                  ? 'Вы уже находитесь в главном меню выбора миссий.'
-                  : 'You are already on the main mission selection screen.'
+                  ? 'Вы уже находитесь на главном экране.'
+                  : 'You are already on the home screen.'
                 : isInGame
                 ? t(language, 'exitBodyActive')
                 : t(language, 'exitBodySetup')}

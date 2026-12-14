@@ -109,6 +109,7 @@ export function loadActiveScreen(): ScreenState | null {
   try {
     const raw = localStorage.getItem(SCREEN_KEY);
     if (
+      raw === 'home' ||
       raw === 'select-mission' ||
       raw === 'select-players' ||
       raw === 'setup-equipment' ||

@@ -2,6 +2,7 @@ import { MissionData } from '../data/missionsData';
 import { Player, PegMarker } from '../game/wireDeck';
 
 export type ScreenState =
+  | 'home'
   | 'select-mission'
   | 'select-players'
   | 'setup-equipment'

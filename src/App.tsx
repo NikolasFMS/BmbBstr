@@ -37,6 +37,7 @@ import { WifiOff } from 'lucide-react';
 import { generateGameSetup, drawRandomEquipmentCards } from './game/wireDeck';
 
 import { Header } from './components/Header';
+import { HomeScreen } from './components/HomeScreen';
 import { MissionSelectScreen } from './components/MissionSelectScreen';
 import { PlayerSetupScreen } from './components/PlayerSetupScreen';
 import { EquipmentSetupScreen } from './components/EquipmentSetupScreen';
@@ -60,7 +61,7 @@ export default function App() {
     if (saved && saved.status === 'playing' && (lastScreen === 'main-game' || lastScreen === 'secret-deal')) {
       return lastScreen;
     }
-    return 'select-mission';
+    return 'home';
   });
 
   const [selectedMission, setSelectedMission] = useState<MissionData | null>(() => {
@@ -1043,7 +1044,7 @@ export default function App() {
 
   const handleConfirmExit = () => {
     setIsExitModalOpen(false);
-    setScreen('select-mission');
+    setScreen('home');
   };
 
   return (
@@ -1063,12 +1064,31 @@ export default function App() {
         {/* Single-Viewport Sequential Main Container */}
         <main className="flex-1 min-h-0 max-w-3xl w-full mx-auto px-3 sm:px-4 pt-3 overflow-hidden pl-[max(0.75rem,env(safe-area-inset-left))] pr-[max(0.75rem,env(safe-area-inset-right))]">
           <AnimatePresence mode="wait">
-            {screen === 'select-mission' && (
+            {screen === 'home' && (
               <motion.div
-                key="select-mission"
+                key="home"
                 initial={{ opacity: 0, y: 8 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -8 }}
+                transition={{ duration: 0.16, ease: 'easeOut' }}
+                className="h-full"
+              >
+                <HomeScreen
+                  language={settings.language}
+                  savedGame={activeGame}
+                  onStartNewGame={() => setScreen('select-mission')}
+                  onContinueGame={handleResumeSavedGame}
+                  onDiscardSavedGame={handleDiscardSavedGame}
+                />
+              </motion.div>
+            )}
+
+            {screen === 'select-mission' && (
+              <motion.div
+                key="select-mission"
+                initial={{ opacity: 0, x: 18 }}
+                animate={{ opacity: 1, x: 0 }}
+                exit={{ opacity: 0, x: -18 }}
                 transition={{ duration: 0.16, ease: 'easeOut' }}
                 className="h-full"
               >
@@ -1079,6 +1099,7 @@ export default function App() {
                   savedGame={activeGame}
                   onResumeSavedGame={handleResumeSavedGame}
                   onDiscardSavedGame={handleDiscardSavedGame}
+                  onBackToHome={() => setScreen('home')}
                 />
               </motion.div>
             )}

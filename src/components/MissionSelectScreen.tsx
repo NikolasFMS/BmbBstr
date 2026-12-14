@@ -10,6 +10,7 @@ import {
   Trash2,
   ChevronRight,
   X,
+  ArrowLeft,
 } from 'lucide-react';
 import { MISSIONS_DATA, MissionData } from '../data/missionsData';
 import { ActiveGameState, AppLanguage } from '../types/game';
@@ -25,6 +26,7 @@ interface MissionSelectScreenProps {
   savedGame: ActiveGameState | null;
   onResumeSavedGame: () => void;
   onDiscardSavedGame: () => void;
+  onBackToHome?: () => void;
 }
 
 type BoxFilter = 'training' | 'box1' | 'box2' | 'box3' | 'box4' | 'box5' | 'promo';
@@ -36,6 +38,7 @@ export const MissionSelectScreen: React.FC<MissionSelectScreenProps> = ({
   savedGame,
   onResumeSavedGame,
   onDiscardSavedGame,
+  onBackToHome,
 }) => {
   const [activeBox, setActiveBox] = useState<BoxFilter>('training');
   const [searchQuery, setSearchQuery] = useState('');
@@ -137,25 +140,41 @@ export const MissionSelectScreen: React.FC<MissionSelectScreenProps> = ({
 
       {/* Compact Search + Box Filter Controls */}
       <div className="shrink-0 space-y-2.5">
-        <div className="relative">
-          <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
-          <input
-            type="text"
-            value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
-            placeholder={t(language, 'searchMissions')}
-            className="w-full h-11 pl-10 pr-10 rounded-xl bg-white dark:bg-[#131A26] border border-slate-200 dark:border-slate-800 text-[16px] sm:text-sm text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-amber-500/50"
-          />
-          {searchQuery && (
+        <div className="flex items-center gap-2">
+          {onBackToHome && (
             <button
               type="button"
-              onClick={() => setSearchQuery('')}
-              className="w-8 h-8 rounded-lg text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 absolute right-1.5 top-1/2 -translate-y-1/2 flex items-center justify-center"
-              aria-label={t(language, 'close')}
+              onClick={() => {
+                hapticTap();
+                playClickSound();
+                onBackToHome();
+              }}
+              className="w-11 h-11 rounded-xl bg-white dark:bg-[#131A26] border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-200 flex items-center justify-center shrink-0 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+              aria-label={t(language, 'back')}
             >
-              <X className="w-4 h-4" />
+              <ArrowLeft className="w-5 h-5" />
             </button>
           )}
+          <div className="relative flex-1 min-w-0">
+            <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+            <input
+              type="text"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              placeholder={t(language, 'searchMissions')}
+              className="w-full h-11 pl-10 pr-10 rounded-xl bg-white dark:bg-[#131A26] border border-slate-200 dark:border-slate-800 text-[16px] sm:text-sm text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-amber-500/50"
+            />
+            {searchQuery && (
+              <button
+                type="button"
+                onClick={() => setSearchQuery('')}
+                className="w-8 h-8 rounded-lg text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 absolute right-1.5 top-1/2 -translate-y-1/2 flex items-center justify-center"
+                aria-label={t(language, 'close')}
+              >
+                <X className="w-4 h-4" />
+              </button>
+            )}
+          </div>
         </div>
 
         {/* Horizontal Box Tabs */}
