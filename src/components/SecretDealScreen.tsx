@@ -153,70 +153,68 @@ export const SecretDealScreen: React.FC<SecretDealScreenProps> = ({
               )}
 
               {/* Player Stands */}
-              {currentPlayer.stands.map((stand, standIdx) => (
+              {currentPlayer.stands.map((stand) => {
+                const cols = Math.max(4, Math.ceil(stand.wires.length / 2));
+                return (
                 <div
                   key={stand.id}
-                  className="p-3.5 rounded-2xl bg-slate-900 dark:bg-[#0E1525] text-white border border-slate-700/90 space-y-2.5 shadow-lg"
+                  className="p-3 sm:p-3.5 rounded-2xl bg-slate-900 dark:bg-[#0E1525] text-white border border-slate-700/90 space-y-2.5 shadow-lg"
                 >
-                  <div className="flex items-center justify-between text-[11px] font-mono">
+                  <div className="flex items-center justify-between text-[11px] font-mono px-0.5">
                     <span className="font-bold text-amber-400 uppercase tracking-wider">
                       {stand.standName}
                     </span>
                     <span className="text-slate-400">{stand.wires.length}</span>
                   </div>
 
-                  {/* Responsive wrapped wire chips grid so everything is visible at a glance */}
-                  <div className="grid grid-cols-5 sm:grid-cols-6 gap-1.5">
+                  {/* Balanced 2-row grid of narrow vertical wire tiles */}
+                  <div
+                    className="grid gap-1.5"
+                    style={{ gridTemplateColumns: `repeat(${cols}, minmax(0, 1fr))` }}
+                  >
                     {stand.wires.map((wire, wIdx) => {
                       let style = 'bg-blue-600 text-white border-blue-400/80';
                       let label = wire.displayValue;
+                      let subLabel = '·';
 
                       if (wire.type === 'yellow') {
                         style = 'bg-yellow-400 text-slate-950 border-yellow-200';
                         label = showDecimals
                           ? wire.decimalValue
-                          : language === 'ru'
-                          ? 'ЖЁЛТ'
-                          : 'YEL';
+                          : wire.decimalValue.replace('.5', '½');
+                        subLabel = language === 'ru' ? 'ЖЁЛТ' : 'YEL';
                       } else if (wire.type === 'red') {
                         style = 'bg-rose-600 text-white border-rose-300';
                         label = showDecimals
                           ? wire.decimalValue
-                          : language === 'ru'
-                          ? 'КРАСН'
-                          : 'RED';
+                          : wire.decimalValue.replace('.5', '½');
+                        subLabel = language === 'ru' ? 'КРАСН' : 'RED';
                       }
 
                       if (wire.isOutOfOrder) {
                         style = 'bg-indigo-700 text-amber-300 border-amber-400 ring-1 ring-amber-400';
+                        subLabel = '[X]';
                       }
 
                       if (wire.isFacingAway) {
                         style = 'bg-purple-800 text-purple-100 border-purple-400';
                         label = '???';
+                        subLabel = language === 'ru' ? 'СКР' : 'HID';
                       }
 
                       return (
                         <div
                           key={wire.id}
-                          className={`h-14 ${standIdx === 0 && wIdx === 0 ? 'w-[45px]' : ''} rounded-xl border flex flex-col items-center justify-between py-1 px-0.5 font-mono shadow-sm ${style}`}
+                          className={`h-15 rounded-xl border flex flex-col items-center justify-between py-1 px-0.5 font-mono shadow-sm ${style}`}
                         >
-                          <span className="text-[9px] opacity-75">
+                          <span className="text-[9px] leading-none opacity-75">
                             {wire.isOutOfOrder ? 'X' : `${wIdx + 1}`}
                           </span>
-                          <span className="text-xs sm:text-sm font-extrabold leading-none">
+                          <span className="text-sm sm:text-base font-extrabold leading-none tracking-tight">
                             {label}
                           </span>
-                          <span className="text-[8px] font-bold opacity-80 leading-none">
-                            {wire.isFacingAway
-                              ? language === 'ru'
-                                ? 'СКР'
-                                : 'HID'
-                              : wire.isOutOfOrder
-                              ? '[X]'
-                              : wire.type !== 'blue' && !showDecimals
-                              ? wire.decimalValue
-                              : '·'}
+                          <span className="text-[8px] font-bold opacity-85 leading-none">
+                            {subLabel}
                           </span>
                         </div>
                       );
@@ -245,7 +243,8 @@ export const SecretDealScreen: React.FC<SecretDealScreenProps> = ({
                     </p>
                   )}
                 </div>
-              ))}
+                );
+              })}
             </motion.div>
           )}
         </AnimatePresence>

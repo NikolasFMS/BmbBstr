@@ -1,6 +1,6 @@
 {
   "name": "Bomb Busters Assistant",
-  "description": "Мобильный ассистент для настольной игры «Bomb Busters» («Это бомба!»): раздача проводов, интерактивный трекер бомбы и детонатора, справочник миссий 1–71 и снаряжения.",
+  "description": "Мобильный ассистент для настольной игры «Bomb Busters» («Это бомба!»)",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

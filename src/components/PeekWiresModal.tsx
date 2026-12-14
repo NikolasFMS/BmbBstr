@@ -183,70 +183,82 @@ export const PeekWiresModal: React.FC<PeekWiresModalProps> = ({
                     </div>
                   )}
 
-                  {selectedPlayer?.stands.map((stand) => (
+                  {selectedPlayer?.stands.map((stand) => {
+                    const cols = Math.max(4, Math.ceil(stand.wires.length / 2));
+                    return (
                     <div
                       key={stand.id}
-                      className="p-3 rounded-2xl bg-slate-950 text-white border border-slate-700 space-y-2"
+                      className="p-3 rounded-2xl bg-slate-950 text-white border border-slate-700 space-y-2.5"
                     >
-                      <div className="flex items-center justify-between text-[11px] font-mono text-amber-400">
+                      <div className="flex items-center justify-between text-[11px] font-mono text-amber-400 px-0.5">
                         <span className="font-bold">{stand.standName}</span>
                         <span className="text-slate-400">{stand.wires.length}</span>
                       </div>
 
-                      <div className="grid grid-cols-5 sm:grid-cols-6 gap-1.5">
+                      <div
+                        className="grid gap-1.5"
+                        style={{ gridTemplateColumns: `repeat(${cols}, minmax(0, 1fr))` }}
+                      >
                         {stand.wires.map((wire, wIdx) => {
                           let bgClass = 'bg-blue-600 text-white border-blue-400';
                           let badge = wire.displayValue;
+                          let subLabel = '·';
 
                           if (wire.type === 'yellow') {
                             bgClass = 'bg-yellow-400 text-slate-950 border-yellow-200';
-                            badge = showDecimals ? wire.decimalValue : 'ЖЁЛТ';
+                            badge = showDecimals
+                              ? wire.decimalValue
+                              : wire.decimalValue.replace('.5', '½');
+                            subLabel = 'ЖЁЛТ';
                           } else if (wire.type === 'red') {
                             bgClass = 'bg-rose-600 text-white border-rose-300';
-                            badge = showDecimals ? wire.decimalValue : 'КРАСН';
+                            badge = showDecimals
+                              ? wire.decimalValue
+                              : wire.decimalValue.replace('.5', '½');
+                            subLabel = 'КРАСН';
                           }
 
                           if (wire.isOutOfOrder) {
                             bgClass = 'bg-indigo-700 text-amber-300 border-amber-400';
+                            subLabel = '[X]';
                           }
 
                           // Fix: hide facing-away wires for ALL players (Missions 38, 56, 64) unless teammate inspect mode is explicitly toggled
                           if (wire.isFacingAway) {
                             bgClass = 'bg-purple-800 text-purple-100 border-purple-400';
                             badge = teammateInspectFacingAway ? wire.displayValue : '???';
+                            subLabel = teammateInspectFacingAway ? 'НАП' : 'СКР';
                           }
 
                           if (wire.isTripwire) {
                             bgClass = 'bg-yellow-400 text-slate-950 border-orange-500';
-                            badge = 'РАСТ';
+                            badge = showDecimals
+                              ? wire.decimalValue
+                              : wire.decimalValue.replace('.5', '½');
+                            subLabel = 'РАСТ';
                           }
 
                           return (
                             <div
                               key={wire.id}
-                              className={`h-14 rounded-xl flex flex-col items-center justify-between py-1 px-0.5 border font-mono ${bgClass}`}
+                              className={`h-15 rounded-xl flex flex-col items-center justify-between py-1 px-0.5 border font-mono ${bgClass}`}
                             >
-                              <span className="text-[8px] opacity-75">
+                              <span className="text-[9px] leading-none opacity-75">
                                 {wire.isOutOfOrder ? 'X' : `${wIdx + 1}`}
                               </span>
-                              <span className="text-xs font-extrabold leading-none">{badge}</span>
-                              <span className="text-[8px] opacity-80 leading-none">
-                                {wire.isFacingAway
-                                  ? teammateInspectFacingAway
-                                    ? 'НАП'
-                                    : 'СКР'
-                                  : wire.isTripwire
-                                  ? 'РАСТ'
-                                  : wire.isOutOfOrder
-                                  ? '[X]'
-                                  : '·'}
+                              <span className="text-sm sm:text-base font-extrabold leading-none tracking-tight">
+                                {badge}
+                              </span>
+                              <span className="text-[8px] font-bold opacity-85 leading-none">
+                                {subLabel}
                               </span>
                             </div>
                           );
                         })}
                       </div>
                     </div>
-                  ))}
+                  );
+                  })}
 
                   <div className="flex items-center gap-2 pt-1">
                     <button
