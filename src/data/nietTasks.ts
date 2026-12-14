@@ -1,0 +1,86 @@
+import { NietTaskCard } from '../types/game';
+
+// 10 официальных карт задач Доктора Неть (Миссии 55–60)
+export const NIET_TASKS_POOL: NietTaskCard[] = [
+  {
+    id: 'task-1',
+    cardNumber: 1,
+    title: 'Карта 1: Рискованный красный перерез',
+    description: 'Вместо своего действия игрок пытается перерезать красный провод напарника, указывая его расположение. Если провод не красный, бомба взрывается.',
+    isIndividual: true,
+    completed: false,
+  },
+  {
+    id: 'task-2',
+    cardNumber: 2,
+    title: 'Карта 2: Чётный марафон',
+    description: '4 игрока подряд успешно перерезают ЧЁТНЫЕ провода.',
+    isIndividual: false,
+    completed: false,
+  },
+  {
+    id: 'task-3',
+    cardNumber: 3,
+    title: 'Карта 3: Провода попарно',
+    description: 'Неперерезанные провода на подставке стоят попарно (разделённые перерезанными проводами).',
+    isIndividual: true,
+    completed: false,
+  },
+  {
+    id: 'task-4',
+    cardNumber: 4,
+    title: 'Карта 4: Сумма 18',
+    description: 'Сумма первых 3 использованных маркеров подтверждения равна 18.',
+    isIndividual: false,
+    completed: false,
+  },
+  {
+    id: 'task-5',
+    cardNumber: 5,
+    title: 'Карта 5: Дуплет одиночек',
+    description: '2 игрока подряд успешно выполнили РАБОТУ В ОДИНОЧКУ.',
+    isIndividual: false,
+    completed: false,
+  },
+  {
+    id: 'task-6',
+    cardNumber: 6,
+    title: 'Карта 6: Изолированные провода',
+    description: 'Хотя бы 5 неперерезанных проводов на подставке изолированы (соседние провода перерезаны).',
+    isIndividual: true,
+    completed: false,
+  },
+  {
+    id: 'task-7',
+    cardNumber: 7,
+    title: 'Карта 7: Серия чисел',
+    description: '3 игрока подряд успешно перерезают провода с последовательными значениями (в порядке возрастания или убывания). Примеры: 8, 9, 10 или 5, 4, 3.',
+    isIndividual: false,
+    completed: false,
+  },
+  {
+    id: 'task-8',
+    cardNumber: 8,
+    title: 'Карта 8: Первые маркеры на цели',
+    description: 'Первые 2 маркера подтверждения положены на эти значения. (Указатель со стрелочками: «Положите 2 карты с числами лицом вверх сюда»).',
+    isIndividual: false,
+    targetNumbers: [3, 9], // Defaults, randomized when dealt
+    completed: false,
+  },
+  {
+    id: 'task-9',
+    cardNumber: 9,
+    title: 'Карта 9: Только нечётные (минимум 6)',
+    description: 'На подставке остались неперерезанными только НЕЧЁТНЫЕ провода (минимум 6). Игнорируйте жёлтые и красные провода.',
+    isIndividual: true,
+    completed: false,
+  },
+  {
+    id: 'task-10',
+    cardNumber: 10,
+    title: 'Карта 10: Огонь по краям',
+    description: 'Хотя бы 7 проводов на подставке перерезаны, но 2 провода с разных концов ещё целы.',
+    isIndividual: true,
+    completed: false,
+  },
+];
